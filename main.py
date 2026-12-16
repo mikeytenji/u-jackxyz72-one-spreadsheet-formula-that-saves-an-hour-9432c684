@@ -34,6 +34,8 @@ ENTRY = NL.join(LINES)
 
 def main():
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
+    assert ENTRY.strip(), "entry must not be whitespace only"
+    assert 1 <= len(ENTRY.encode("utf-8")) <= 1000
     assert ENTRY.count("=IFERROR(SORT(FILTER(") == 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
